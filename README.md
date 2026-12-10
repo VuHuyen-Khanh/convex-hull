@@ -30,8 +30,12 @@ convex-hull/
 │   ├── test_jarvis.py
 │   ├── test_graham.py
 │   └── test_quickhull.py
-├── tests/               # Bộ dữ liệu test sinh sẵn (random_n1000.json, circle_n5000.json, ...)
+├── tests/               # Bộ dữ liệu test sinh sẵn 
 ├── results/             # Số liệu thô (CSV) và đồ thị (PNG)
+├── input/               # File đầu vào mẫu cho main.py (vidu_A_F.txt, random_10k.txt)
+├── output/              # Kết quả main.py ghi ra, mỗi file đầu vào một thư mục
+├── main.py              # Đọc file điểm, chạy cả 4 giải thuật một lần, ghi kết quả ra output/
+├── gen_input.py         # Sinh file đầu vào cỡ bất kỳ (10.000, 1.000.000 điểm...)
 ├── benchmark.py         # Script đo thời gian và số phép toán
 ├── plot.py              # Script vẽ đồ thị từ số liệu
 └── README.md
