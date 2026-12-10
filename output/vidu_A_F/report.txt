@@ -1,0 +1,10 @@
+File dau vao: input/vidu_A_F.txt
+So diem n = 6; giu diem thang hang: khong
+
+Giai thuat           h   Thoi gian (s)   So phep cross()  Trang thai
+Graham               5        0.000036                17  OK 
+QuickHull            5        0.000061                14  OK 
+Jarvis               5        0.000031                20  OK 
+Vet can              5        0.000066                62  OK 
+
+Kiem tra cheo: 4 giai thuat da chay cho CUNG MOT bao loi

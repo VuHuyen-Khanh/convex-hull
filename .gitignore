@@ -222,3 +222,6 @@ __marimo__/
 _pycache/
 _pycache_/
 
+
+input/*_1M.txt
+output/*_1M/

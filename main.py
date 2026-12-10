@@ -130,7 +130,10 @@ if __name__ == "__main__":
         sys.exit(1)
     # QuickHull đệ quy: tăng giới hạn đệ quy và kích thước stack để không lỗi khi n rất lớn
     sys.setrecursionlimit(10 ** 6)
-    threading.stack_size(256 * 1024 * 1024)
+    try:
+        threading.stack_size(128 * 1024 * 1024)   # Windows chỉ cho phép dưới 256 MB
+    except ValueError:
+        pass                                      # hệ điều hành không cho đổi thì dùng mặc định
     t = threading.Thread(target=chay, args=(sys.argv[1], "--thang-hang" in sys.argv[2:], "--khong-gioi-han" in sys.argv[2:]))
     t.start()
     t.join()
