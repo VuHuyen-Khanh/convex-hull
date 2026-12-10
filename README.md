@@ -51,15 +51,26 @@ Chạy các lệnh sau ở thư mục gốc `convex-hull/`, theo đúng thứ t�
 python -m unittest discover -s codeTest -t .   # 1. Kiểm thử tính đúng 
 python codePY/dLTest.py                        # 2. Sinh bộ test vào tests/
 python benchmark.py                            # 3. Đo đạc -> results/benchmark_results.csv 
-python plot.py                                 # 4. Vẽ đồ thị -> results/plot_*.png
+python plot.py                                 # 4. Vẽ đồ thị -> results/plot_*.png, results/summary.csv
+```
+Chạy riêng từng giải thuật trên ví dụ A-F (ví dụ chạy tay trong báo cáo), in bao lồi và số lần gọi `cross()`:
+
+```bash
+python codePY/vetcan.py      # 62
+python codePY/jarvis.py      # 20
+python codePY/graham.py      # 17
+python codePY/quickhull.py   # 14
 ```
 
 ## 4. Kết quả sinh ra
 
 | Thư mục | Nội dung |
 |---|---|
-| `tests/` | Bộ test, tên tệp `<loại>_n<kích thước>.json`. Loại: `random` (trong hình vuông), `disk` (trong hình tròn), `circle` (trên đường tròn), `edge_*` (trường hợp biên). n = 10 đến 50000. Seed cố định 2026 |
+| `tests/` | Bộ test, tên tệp `<loại>_n<kích thước>.json`. Loại: `random` (trong hình vuông), `disk` (trong hình tròn), `circle` (trên đường tròn), `edge_*` (trường hợp biên). 14 mức n: 10, 20, 30, 50, 70, 100, 150, 200, 500, 1000, 2000, 5000, 10000, 50000. Seed cố định 2026 |
 | `results/benchmark_results.csv` | Số liệu thô: mỗi bộ test chạy 5 lần, mỗi lần một dòng (thời gian và số phép `cross()`) |
-| `results/plot_*.png` | Đồ thị thời gian và số phép toán theo n: từng giải thuật và so sánh chung |
+| `results/summary.csv` | Bảng tổng hợp: trung bình và độ lệch chuẩn của 5 lần chạy cho từng (giải thuật, phân bố, n) |
+| `results/plot_*.png` | Đồ thị thời gian và số phép toán theo n: từng giải thuật (có thanh độ lệch chuẩn và đường lý thuyết c·f(n) nét đứt) và so sánh chung |
+
+Mức n đo cho từng giải thuật (mỗi giải thuật ít nhất 8 mức): Vét cạn 8 mức (10 đến 200); Jarvis, Graham, QuickHull 10 mức (10 đến 50000); riêng Jarvis trên đường tròn 8 mức (10 đến 5000) vì khi đó Jarvis là O(n²).
 
 

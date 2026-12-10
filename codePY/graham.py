@@ -61,6 +61,8 @@ def hull(points, keep_collinear=False):
 
 
 if __name__ == "__main__":
-    # Ví dụ tính tay A B C D E F (đã kiểm tra trong Test/test_graham.py)
+    
+    # Ví dụ A-F đã chạy tay trong báo cáo: C nằm bên trong nên bị bỏ
+    from common import get_counter
     diem = [(0, 0), (4, 1), (2, 2), (5, 4), (2, 5), (0, 3)]
-    print("Bao lồi:", hull(diem))
+    print("Ví dụ A-F:", hull(diem), "| số lần gọi cross():", get_counter())

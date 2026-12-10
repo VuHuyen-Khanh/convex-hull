@@ -16,12 +16,12 @@ RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results'
 
 REPEAT = 5  # Mỗi bộ test chạy 5 lần, ghi lại tất cả các lần
 
-# Kích thước đo cho từng giải thuật (phải nằm trong sizes của dLTest.py)
-n_vetcan = [10, 50, 100, 200] # O(n^3) -> chỉ chạy n nhỏ
-n_jarvis = [100, 500, 1000, 2000, 5000, 10000, 50000]
-n_jarvis_circle = [100, 500, 1000, 2000, 5000] # Trên đường tròn Jarvis là O(n^2)
-n_graham = [100, 500, 1000, 2000, 5000, 10000, 50000]
-n_quickhull = [100, 500, 1000, 2000, 5000, 10000, 50000]
+# Đề yêu cầu ít nhất 8 mức kích thước cho mỗi giải thuật
+n_vetcan = [10, 20, 30, 50, 70, 100, 150, 200] # O(n^3) -> chỉ chạy n nhỏ (8 mức)
+n_jarvis = [10, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 50000] # 10 mức
+n_jarvis_circle = [10, 50, 100, 200, 500, 1000, 2000, 5000] # Trên đường tròn Jarvis là O(n^2) (8 mức)
+n_graham = [10, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 50000] # 10 mức
+n_quickhull = [10, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 50000] # 10 mức
 
 def measure(name, module, n, dist_type, results):
     """Chạy 1 giải thuật trên 1 bộ test repeat lần, mỗi lần ghi 1 dòng."""

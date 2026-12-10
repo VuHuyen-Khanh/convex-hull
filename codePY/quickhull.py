@@ -127,3 +127,8 @@ if __name__ == "__main__":
     test_points = [(0, 0), (1, 1), (2, 0), (1, 0), (1, 2)]
     print("QuickHull (không lấy điểm thẳng hàng):", hull(test_points, keep_collinear=False))
     print("QuickHull (có lấy điểm thẳng hàng):  ", hull(test_points, keep_collinear=True))
+
+    # Ví dụ A-F đã chạy tay trong báo cáo: C nằm bên trong nên bị bỏ
+    from common import get_counter
+    diem = [(0, 0), (4, 1), (2, 2), (5, 4), (2, 5), (0, 3)]
+    print("Ví dụ A-F:", hull(diem), "| số lần gọi cross():", get_counter())

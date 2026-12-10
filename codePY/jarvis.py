@@ -54,3 +54,8 @@ if __name__ == "__main__":
     pts = [(0, 0), (1, 1), (2, 0), (1, 0), (1, 2)]
     print("Jarvis (bỏ thẳng hàng):", hull(pts))
     print("Jarvis (giữ thẳng hàng):", hull(pts, keep_collinear=True))
+    
+    # Ví dụ A-F đã chạy tay trong báo cáo: C nằm bên trong nên bị bỏ
+    from common import get_counter
+    diem = [(0, 0), (4, 1), (2, 2), (5, 4), (2, 5), (0, 3)]
+    print("Ví dụ A-F:", hull(diem), "| số lần gọi cross():", get_counter())

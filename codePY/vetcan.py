@@ -101,3 +101,8 @@ if __name__ == "__main__":
     print("Kết quả vét cạn (có lấy điểm thẳng hàng):  ", hull(test_points, keep_collinear=True))
     square = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1), (1, 1)]
     print("Hình vuông có điểm giữa cạnh:", hull(square))   # [(0,0), (2,0), (2,2), (0,2)]
+
+    # Ví dụ A-F đã chạy tay trong báo cáo: C nằm bên trong nên bị bỏ
+    from common import get_counter
+    diem = [(0, 0), (4, 1), (2, 2), (5, 4), (2, 5), (0, 3)]
+    print("Ví dụ A-F:", hull(diem), "| số lần gọi cross():", get_counter())

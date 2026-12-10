@@ -61,5 +61,11 @@ class TestQuickHull(unittest.TestCase):
         self.assertEqual(hull(points, keep_collinear=True), expected_with_collinear)
         self.assertEqual(hull(points, keep_collinear=False), expected_without_collinear)
 
+    def test_example_by_hand(self):
+        points = [(0, 0), (4, 1), (2, 2), (5, 4), (2, 5), (0, 3)]
+        expected = [(0, 0), (4, 1), (5, 4), (2, 5), (0, 3)] # Ví dụ A-F tính tay: C bị bỏ
+        self.assertEqual(hull(points), expected)
+
 if __name__ == '__main__':
     unittest.main()
+

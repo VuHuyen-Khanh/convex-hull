@@ -8,8 +8,7 @@ TESTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 
 SEED = 2026  # Seed cố định 
 # Các kích thước bộ test 
-SIZES = [10, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 50000]
-
+SIZES = [10, 20, 30, 50, 70, 100, 150, 200, 500, 1000, 2000, 5000, 10000, 50000]
 # Các loại dữ liệu theo yêu cầu của đề
 DISTRIBUTIONS = ["random", "disk", "circle"]
 

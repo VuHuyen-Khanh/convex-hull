@@ -59,6 +59,11 @@ class TestBruteForce(unittest.TestCase):
         # Đỉnh (0,0) có điểm thẳng hàng trên cả 2 cạnh kề -> vẫn phải là đỉnh
         expected = [(0, 0), (2, 0), (3, 3), (0, 2)]
         self.assertEqual(hull(points), expected)
+        
+    def test_example_by_hand(self):
+        points = [(0, 0), (4, 1), (2, 2), (5, 4), (2, 5), (0, 3)]
+        expected = [(0, 0), (4, 1), (5, 4), (2, 5), (0, 3)] # Ví dụ A-F tính tay: C bị bỏ
+        self.assertEqual(hull(points), expected)
 
 if __name__ == '__main__':
     unittest.main()
